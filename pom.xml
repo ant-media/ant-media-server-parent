@@ -87,6 +87,7 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
 		<jackson-bom.version>2.21.7</jackson-bom.version>
 		<jackson-databind.version>${jackson-bom.version}</jackson-databind.version>
 		<mapdb.version>3.1.0</mapdb.version>
+		<guava.version>33.5.0-jre</guava.version>
 		<vertx-core.version>4.5.35</vertx-core.version>
 		<mongodb.version>5.13.0</mongodb.version>
 		<jsr305.version>3.0.2</jsr305.version>      
@@ -383,6 +384,12 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xs
 				<groupId>org.glassfish.tyrus.bundles</groupId>
 				<artifactId>tyrus-standalone-client</artifactId>
 				<version>${tyrus.version}</version>
+			</dependency>
+			<!-- mapdb asks for guava [15.0,), which resolves to the HEAD snapshot; pin a release -->
+			<dependency>
+				<groupId>com.google.guava</groupId>
+				<artifactId>guava</artifactId>
+				<version>${guava.version}</version>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
